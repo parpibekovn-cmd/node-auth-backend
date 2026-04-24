@@ -1,19 +1,17 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const authController = require('./authController'); 
-const roleMiddleware = require('./middleware/roleMiddleware'); // 1. ДОБАВЬ ЭТУ СТРОКУ НАВЕРХУ
+const roleMiddleware = require('./middleware/roleMiddleware'); // 
 
 const PORT = 5000;
 const app = express();
 
 app.use(express.json());
-
-// Маршруты
 app.post('/registration', authController.registration);
 app.post('/login', authController.login);
 
-// 2. ВСТАВЛЯЙ СЮДА (после обычных маршрутов):
-app.get('/users', roleMiddleware(["ADMIN"]), (req, res) => {
+
+app.get('/getuser', roleMiddleware(["ADMIN"]), (req, res) => {
     res.json({ message: "Поздравляю! Ты зашла как админ и видишь этот секретный текст." });
 });
 
